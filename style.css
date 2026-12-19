@@ -65,13 +65,18 @@ nav ul a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
 .mq+.mq{margin-top:8px}
 .trk{display:flex;gap:16px;width:max-content;animation:mq 70s linear infinite}
 .rev .trk{animation-direction:reverse;animation-duration:80s}
-.mq:hover .trk,.mq:focus-within .trk{animation-play-state:paused}
+.mq:hover .trk,.mq:focus-within .trk,.strip.paused .trk{animation-play-state:paused!important}
+.strip .ctl{display:flex;align-items:center;gap:12px}
+.mqbtn{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px inherit;font-family:inherit;cursor:pointer}
+.mqbtn:hover{border-color:var(--ac)}
+@media(max-width:600px){.strip .hint{display:none}}
 @keyframes mq{to{transform:translateX(calc(-50% - 8px))}}
 .trk a{flex:none;width:clamp(220px,24vw,300px);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);transition:transform .2s,border-color .2s}
 .trk a:hover,.trk a:focus-visible{transform:translateY(-4px);border-color:var(--ac)}
 .trk img{aspect-ratio:16/9;object-fit:cover;width:100%}
 .trk span{display:block;padding:10px 14px;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(prefers-reduced-motion:reduce){.mq{overflow-x:auto;-webkit-mask-image:none;mask-image:none;padding-inline:16px}.trk [aria-hidden]{display:none}}
+/* Reduced-motion visitors still get the marquee, but slower, with the Pause button to stop it */
+@media(prefers-reduced-motion:reduce){.trk{animation-name:mq!important;animation-duration:140s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}.rev .trk{animation-direction:reverse!important;animation-duration:160s!important}}
 .proj.hl{border-color:var(--ac);box-shadow:0 0 0 3px rgba(76,141,255,.35)}
 
 /* services */

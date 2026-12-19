@@ -49,7 +49,9 @@ const row=(id,order)=>{const set=d=>order.map(i=>card(P[i],i,d)).join('');docume
 const idx=P.map((_,i)=>i);
 row('mq1',idx);
 row('mq2',[...idx].reverse());
-document.querySelector('.strip').addEventListener('click',e=>{
+const strip=document.querySelector('.strip'),tog=document.getElementById('mqToggle');
+tog.addEventListener('click',()=>{const p=strip.classList.toggle('paused');tog.setAttribute('aria-pressed',String(p));tog.textContent=p?'Play':'Pause'});
+strip.addEventListener('click',e=>{
  const a=e.target.closest('a[data-p]');if(!a)return;
  e.preventDefault();
  draw('all');
