@@ -2,6 +2,7 @@
 'use strict';
 {
 const P=[
+ {g:'work',t:'PPL Deep-Dive Supervision',tag:'Field research · Directorate of PPG · 2026',img:'assets/ppl-supervision-2026.jpg',d:'Supervised teaching practicum at 12 teacher education institutions: interviews with university supervisors and focus groups with mentor and pre-service teachers, logged in KoboToolbox. Mapped feedback quality across 8 dimensions to help institutions work toward "Unggul" accreditation.',l:[]},
  {g:'work',t:'PPG Survey Analysis: Learning to Behavior',tag:'Looker Studio · Ministry of Education',img:'assets/data-studio-4level-2025.png',d:'Graduate survey results across teacher training institutions, from learning to on-the-job behavior.',l:[['Open dashboard','https://lookerstudio.google.com/reporting/e1e56b32-b0c2-4dc9-8e57-a4bcc0229d34']]},
  {g:'work',t:'PPG Site Visit Scoring Model',tag:'Excel · Ministry of Education',img:'assets/visitasi2025.png',d:'Scores institutions on capacity, process, staff performance and impact for on-site evaluation reports.',l:[['Open spreadsheet','https://docs.google.com/spreadsheets/d/1S57F2rrX9okcUMJiEQBxTyAeD0PK2oEv9PkakxDlNPo/edit?usp=sharing']]},
  {g:'work',t:'Evaluation Report: School Counseling Training',tag:'Analysis report · Ministry of Education',img:'assets/monev-bk.png',d:'Participant satisfaction and observation analysis for a national teacher training program.',l:[['Read report','https://drive.google.com/file/d/1RGs1C9gyQ_GBABfan7qRygGDowwCGqRL/view?usp=drive_link']]},
