@@ -129,9 +129,12 @@ nav ul a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
 .exp{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
 @media(max-width:900px){.exp{grid-template-columns:1fr;gap:28px}}
 .tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-.tl li{position:relative;padding:0 0 30px 26px}
-.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ac)}
-.tl li:first-child::before{background:var(--ac);box-shadow:0 0 0 6px rgba(76,141,255,.2)}
+.tl>li{position:relative;padding:0 0 30px 26px}
+.tl>li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--ac)}
+.tl>li:first-child::before{background:var(--ac);box-shadow:0 0 0 6px rgba(76,141,255,.2)}
+.tlb{margin:0;padding-left:18px;font-size:15px;color:#d3ddef}
+.tlb li{margin-bottom:8px}
+.tlb li::marker{color:var(--ac)}
 .tl .d{font-size:13.5px;font-weight:700;color:var(--ac2)}
 .tl h3{font-size:19px;margin:4px 0 2px}
 .tl .o{color:var(--mut);font-size:15px;margin-bottom:8px}

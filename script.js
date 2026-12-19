@@ -73,12 +73,17 @@ const TK=[['Excel',95,'Advanced formulas, models'],['Power BI',90,'DAX, data mod
 document.getElementById('tools').innerHTML=TK.map(([n,p,d])=>`<div class="tool"><div class="ringp" style="--p:${p}" role="img" aria-label="${n} ${p}%"><b>${p}%</b></div><h3>${n}</h3><p>${d}</p></div>`).join('');
 
 const E=[
- ['Jun 2026 – Present','Academic Operations Junior Associate (Data & Systems)','Seven Retail — Sparks Preschool','Built 4 web-based data systems from scratch, including a student assessment platform used across 15 branches, and automated daily engagement tracking with Google Apps Script.'],
+ ['Jun 2026 – Present','Academic Operations Junior Associate (Data & Systems)','Seven Retail — Sparks Preschool',[
+  'Managed academic data for 15 preschool centers and 1,500 students, covering more than 277,000 assessment scores. I made sure the data was complete and accurate before 98% of student reports went out to parents.',
+  'Moved data out of scattered spreadsheets into structured databases. I designed the data fields for student records, attendance and parent-teacher meetings, so the data could be searched and reported on.',
+  'Gave leadership weekly data reports on progress at each center, report delivery and bottlenecks. I used the data to forecast server storage, which supported the approval of a server costing about Rp2.9 million a year.',
+  'Leading the migration of all academic data and 10,000+ photos to the new server, one term at a time, ahead of the February 2027 deadline. I also turned 24 academic data needs into requirements for the company-wide ERP.'
+ ]],
  ['Feb 2024 – Dec 2025','Data Analyst','Ministry of Primary and Secondary Education','Analyzed monitoring and evaluation data for the Teacher Professional Education (PPG) program across 177 institutions, and turned it into reports and recommendations for senior management.'],
  ['May 2024 – Nov 2024','Project Management Officer','Regional Education Consortium (KPD)','Translated stakeholder needs into system requirements and wireframes, and led quality control.'],
  ['Aug 2022 – Dec 2022','Project Assistant Intern','PT Hashmicro Solusi Indonesia','Coordinated 3 teams across 9 projects and reduced project costs by 30% through better scheduling.']
 ];
-document.getElementById('tl').innerHTML=E.map(([d,t,o,x])=>`<li><span class="d">${d}</span><h3>${t}</h3><div class="o">${o}</div><p>${x}</p></li>`).join('');
+document.getElementById('tl').innerHTML=E.map(([d,t,o,x])=>`<li><span class="d">${d}</span><h3>${t}</h3><div class="o">${o}</div>${Array.isArray(x)?`<ul class="tlb">${x.map(s=>`<li>${s}</li>`).join('')}</ul>`:`<p>${x}</p>`}</li>`).join('');
 
 const C=[
  ['Data Analysis: Full Stack Intensive Bootcamp (MySkill)','https://drive.google.com/file/d/1w-WSSxmMFIr1kED8RQWHRNTqPDN4suq6/view?usp=sharing'],
