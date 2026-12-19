@@ -43,18 +43,26 @@ const ST=[
 ];
 document.getElementById('steps').innerHTML=ST.map(([i,t,d])=>`<div class="step"><div class="ico">${svg(i)}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
 
-const rail=document.getElementById('rail');
-rail.innerHTML=P.map(p=>`<a href="#projects"><img src="${esc(p.img)}" alt="" loading="lazy"><span>${esc(p.t)}</span></a>`).join('');
-const step=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+16),behavior:'smooth'});
-document.getElementById('prev').addEventListener('click',()=>step(-1));
-document.getElementById('next').addEventListener('click',()=>step(1));
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+// Marquee rows: each row lists every project, then a hidden copy so the loop is seamless
+const card=(p,i,dup)=>`<a href="#p${i}" data-p="${i}"${dup?' aria-hidden="true" tabindex="-1"':''}><img src="${esc(p.img)}" alt="" loading="lazy"><span>${esc(p.t)}</span></a>`;
+const row=(id,order)=>{const set=d=>order.map(i=>card(P[i],i,d)).join('');document.getElementById(id).innerHTML=`<div class="trk">${set(false)}${set(true)}</div>`};
+const idx=P.map((_,i)=>i);
+row('mq1',idx);
+row('mq2',[...idx].reverse());
+document.querySelector('.strip').addEventListener('click',e=>{
+ const a=e.target.closest('a[data-p]');if(!a)return;
+ e.preventDefault();
+ draw('all');
+ const el=document.getElementById('p'+a.dataset.p);
+ el.scrollIntoView({behavior:'smooth',block:'center'});
+ el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2000);
+});
 
 const T=[['all','All'],['work','Real-world work'],['bi','Dashboards'],['sql','SQL']];
 const tabs=document.getElementById('tabs'),grid=document.getElementById('pgrid');
 const draw=g=>{
  tabs.innerHTML=T.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===g}">${n}</button>`).join('');
- grid.innerHTML=P.filter(p=>g==='all'||p.g===g).map(p=>`<article class="proj"><img src="${esc(p.img)}" alt="Screenshot of ${esc(p.t)}" loading="lazy"><div class="b"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="ln">${p.l.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div></div></article>`).join('');
+ grid.innerHTML=P.map((p,i)=>({...p,i})).filter(p=>g==='all'||p.g===g).map(p=>`<article class="proj" id="p${p.i}"><img src="${esc(p.img)}" alt="Screenshot of ${esc(p.t)}" loading="lazy"><div class="b"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="ln">${p.l.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div></div></article>`).join('');
 };
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.k)});
 draw('all');

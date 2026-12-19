@@ -53,12 +53,13 @@
   </div>
 </header>
 
-<section class="strip" aria-label="Project showcase">
+<section class="strip" aria-labelledby="stripT">
   <div class="wrap top">
-    <p>Recent dashboards and reports</p>
-    <div class="arrows"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+    <p id="stripT">Recent dashboards and reports</p>
+    <span class="hint">Hover to pause · click to open</span>
   </div>
-  <div class="rail" id="rail" tabindex="0"></div>
+  <div class="mq" id="mq1"></div>
+  <div class="mq rev" id="mq2"></div>
 </section>
 
 <section class="band" id="services">
