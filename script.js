@@ -1,181 +1,97 @@
-/**
- * Portfolio — Andrian Wijaya · Data Analyst
- */
+/* Andrian Wijaya portfolio */
 'use strict';
-
-/* ---------- Project details shown in the dialog ---------- */
-const PROJECTS = {
-  '01': {
-    title:  'Teacher Performance Analysis',
-    kicker: 'Looker Studio · Case study',
-    tags:   ['Looker Studio', 'Google Sheets', 'Performance Analysis'],
-    img:    'assets/teacher_performance_analysis.png',
-    desc:   'An academic operations case study analyzing teacher performance for Term 2 of the 2025/2026 academic year: 24 teachers across two branches (Jayapura and Purbalingga), measured on 16 metrics in five categories — Curriculum Implementation, Professionalism & Contribution, Parent Communication & Empathy, Team Coordination, and School OKR. I handled the whole pipeline independently, from data cleaning and metric calculation to dashboard design and insights.',
-    links:  [{ label: 'Open dashboard', url: 'https://lookerstudio.google.com/reporting/68b9252b-a368-47ea-a0f0-03ad10c1818f/page/bLy0F' }],
-  },
-  '02': {
-    title:  'Maven Market Sales Performance',
-    kicker: 'Power BI dashboard',
-    tags:   ['Power BI', 'DAX', 'Power Query', 'KPI Cards'],
-    img:    'assets/maven_market.png',
-    desc:   'A Power BI dashboard that looks at business performance from three angles: overall sales health, product portfolio efficiency, and customer and store behavior.',
-    links:  [
-      { label: 'View on GitHub', url: 'https://github.com/s-AVE/MavenMarketDashboard/tree/main' },
-      { label: 'View presentation', url: 'https://drive.google.com/file/d/1IVkF6uMBL4_5o6Nk7sShLT1ohLwlm4YP/view?usp=sharing' },
-    ],
-  },
-  '03': {
-    title:  'Adventure Works Sales Dashboard',
-    kicker: 'Power BI dashboard',
-    tags:   ['Power BI', 'DAX', 'Power Query', 'KPI Cards'],
-    img:    'assets/adventure_works.png',
-    desc:   'A Power BI dashboard for the Adventure Works bike shop covering sales performance, customer segmentation and product detail from 2020 to 2022, built with DAX measures, Power Query and interactive visuals such as KPI cards and trend charts.',
-    links:  [
-      { label: 'View on GitHub', url: 'https://github.com/s-AVE/AdventureWorksCompany' },
-      { label: 'View presentation', url: 'https://drive.google.com/file/d/1QMCVEVgeFBn6A2lgMJGXR0v4f4uFuVMS/view?usp=sharing' },
-    ],
-  },
-  '04': {
-    title:  'Financial Budget vs Actual',
-    kicker: 'Power BI dashboard',
-    tags:   ['Power BI', 'Financial Analysis', 'Budget Variance', 'Power Query'],
-    img:    'assets/financial_dashboard.png',
-    desc:   'Compares actual income and expenses with the allocated budget from 2019 to 2024, combining transaction and budget records. Budget variance, utilization rate and monthly trends make it quick to spot underperforming income sources and over- or under-spending, down to project and account level.',
-    links:  [{ label: 'View on GitHub', url: 'https://github.com/s-AVE/Financial-Dashboard' }],
-  },
-  '05': {
-    title:  'PPG Site Visit Scoring Model',
-    kicker: 'Excel · Ministry of Education',
-    tags:   ['Excel', 'M&E', 'PPG', 'Education'],
-    img:    'assets/visitasi2025.png',
-    desc:   'The Excel workbook behind the monitoring and evaluation reports for teacher training institutions (LPTK) visited on site. Four sheets score each evaluation dimension — institutional capacity (accreditation, curriculum, PPG socialization), the education process (learning, assessment and PPG management), lecturer, supervising teacher and staff performance, and the impact of PPG on schools and local education offices. A summary sheet combines them into one score per component.',
-    links:  [{ label: 'Open spreadsheet', url: 'https://docs.google.com/spreadsheets/d/1S57F2rrX9okcUMJiEQBxTyAeD0PK2oEv9PkakxDlNPo/edit?usp=sharing' }],
-  },
-  '06': {
-    title:  'Advanced SQL Problem Set',
-    kicker: 'SQL · MySQL',
-    tags:   ['SQL', 'MySQL', 'Window Functions', 'CTEs'],
-    img:    'assets/mysql-assignment.png',
-    desc:   'A set of SQL problems following the Maven Analytics curriculum, focused on practical analytics work: joins, subqueries, window functions, common table expressions (including recursive CTEs), conditional aggregation and data-type functions.',
-    links:  [{ label: 'View on GitHub', url: 'https://github.com/s-AVE/MySQL-Assignment' }],
-  },
-  '07': {
-    title:  'Sports Player Trends in SQL',
-    kicker: 'SQL · MySQL',
-    tags:   ['SQL', 'MySQL', 'Sports Analytics', 'Aggregation'],
-    img:    'assets/mysql-project.png',
-    desc:   'Uses decades of player data — schools attended, salaries, teams, height and weight — and advanced SQL queries to track how player statistics changed over time and across teams.',
-    links:  [
-      { label: 'View on GitHub', url: 'https://github.com/s-AVE/SQL-project-analysis' },
-      { label: 'View presentation', url: 'https://drive.google.com/file/d/1HlOmTDGgvdFjq0jB2SSO1xof6wfVr956/view?usp=sharing' },
-    ],
-  },
-  '08': {
-    title:  'Evaluation Report: School Counseling Training',
-    kicker: 'Analysis report · Ministry of Education',
-    tags:   ['M&E', 'Analysis Report', 'Teacher Training'],
-    img:    'assets/monev-bk.png',
-    desc:   'Monitoring and evaluation results for a non-degree technical training program for educators on school counseling services for 21st-century student development. Covers participant satisfaction across each part of program delivery plus observations of how the training was carried out, with recommendations to improve future programs.',
-    links:  [{ label: 'Read the report', url: 'https://drive.google.com/file/d/1RGs1C9gyQ_GBABfan7qRygGDowwCGqRL/view?usp=drive_link' }],
-  },
-  '09': {
-    title:  'Evaluation Report: AI-Integrated Literacy & Numeracy',
-    kicker: 'Analysis report · Ministry of Education',
-    tags:   ['M&E', 'Kirkpatrick', 'Pre/Post Test', 'AI in Education'],
-    img:    'assets/monev-litnum.png',
-    desc:   'Evaluation of a non-degree teacher training program using the Kirkpatrick model: Reaction (Level 1) — satisfaction across participant reception, learning, assessment and training management; Observation — whether session plans were delivered as designed; and Learning (Level 2) — pre/post test score gains. Results are split by lecturers and supervising teachers for more targeted recommendations.',
-    links:  [{ label: 'Read the report', url: 'https://drive.google.com/file/d/1b5rdyc_YBjAYODaUi2CaU9e2tM3ApVNk/view?usp=drive_link' }],
-  },
-  '10': {
-    title:  'PPG Survey Analysis: Learning to Behavior',
-    kicker: 'Looker Studio · Ministry of Education',
-    tags:   ['Looker Studio', 'Survey Analysis', 'PPG 2024', 'M&E'],
-    img:    'assets/data-studio-4level-2025.png',
-    desc:   'A dashboard of survey results from Wave 2 2024 PPG (teacher certification) participants who completed their studies in 2025, measuring outcomes from learning through to behavior on a 1–5 satisfaction scale, broken down by teacher training institution (LPTK). It notes where low response counts limit how representative an institution\'s results are.',
-    links:  [{ label: 'Open dashboard', url: 'https://lookerstudio.google.com/reporting/e1e56b32-b0c2-4dc9-8e57-a4bcc0229d34' }],
-  },
+{
+const P=[
+ {g:'work',t:'PPG Survey Analysis: Learning to Behavior',tag:'Looker Studio · Ministry of Education',img:'assets/data-studio-4level-2025.png',d:'Graduate survey results across teacher training institutions, from learning to on-the-job behavior.',l:[['Open dashboard','https://lookerstudio.google.com/reporting/e1e56b32-b0c2-4dc9-8e57-a4bcc0229d34']]},
+ {g:'work',t:'PPG Site Visit Scoring Model',tag:'Excel · Ministry of Education',img:'assets/visitasi2025.png',d:'Scores institutions on capacity, process, staff performance and impact for on-site evaluation reports.',l:[['Open spreadsheet','https://docs.google.com/spreadsheets/d/1S57F2rrX9okcUMJiEQBxTyAeD0PK2oEv9PkakxDlNPo/edit?usp=sharing']]},
+ {g:'work',t:'Evaluation Report: School Counseling Training',tag:'Analysis report · Ministry of Education',img:'assets/monev-bk.png',d:'Participant satisfaction and observation analysis for a national teacher training program.',l:[['Read report','https://drive.google.com/file/d/1RGs1C9gyQ_GBABfan7qRygGDowwCGqRL/view?usp=drive_link']]},
+ {g:'work',t:'Evaluation Report: AI-Integrated Literacy & Numeracy',tag:'Analysis report · Ministry of Education',img:'assets/monev-litnum.png',d:'Kirkpatrick Level 1–2 evaluation with pre/post test gains by participant group.',l:[['Read report','https://drive.google.com/file/d/1b5rdyc_YBjAYODaUi2CaU9e2tM3ApVNk/view?usp=drive_link']]},
+ {g:'bi',t:'Teacher Performance Analysis',tag:'Looker Studio · Case study',img:'assets/teacher_performance_analysis.png',d:'24 teachers, 16 metrics, 2 branches: cleaned, scored and visualized end to end.',l:[['Open dashboard','https://lookerstudio.google.com/reporting/68b9252b-a368-47ea-a0f0-03ad10c1818f/page/bLy0F']]},
+ {g:'bi',t:'Maven Market Sales Performance',tag:'Power BI',img:'assets/maven_market.png',d:'Sales health, product efficiency, and customer and store behavior.',l:[['GitHub','https://github.com/s-AVE/MavenMarketDashboard/tree/main'],['Presentation','https://drive.google.com/file/d/1IVkF6uMBL4_5o6Nk7sShLT1ohLwlm4YP/view?usp=sharing']]},
+ {g:'bi',t:'Adventure Works Sales Dashboard',tag:'Power BI',img:'assets/adventure_works.png',d:'Sales, customer segments and product detail for a bike retailer, 2020–2022.',l:[['GitHub','https://github.com/s-AVE/AdventureWorksCompany'],['Presentation','https://drive.google.com/file/d/1QMCVEVgeFBn6A2lgMJGXR0v4f4uFuVMS/view?usp=sharing']]},
+ {g:'bi',t:'Financial Budget vs Actual',tag:'Power BI',img:'assets/financial_dashboard.png',d:'Budget variance and utilization by project and account, 2019–2024.',l:[['GitHub','https://github.com/s-AVE/Financial-Dashboard']]},
+ {g:'sql',t:'Advanced SQL Problem Set',tag:'SQL · MySQL',img:'assets/mysql-assignment.png',d:'Window functions, CTEs, recursive CTEs and conditional aggregation.',l:[['GitHub','https://github.com/s-AVE/MySQL-Assignment']]},
+ {g:'sql',t:'Sports Player Trends in SQL',tag:'SQL · MySQL',img:'assets/mysql-project.png',d:'How player salaries, schools and physical stats changed across decades and teams.',l:[['GitHub','https://github.com/s-AVE/SQL-project-analysis'],['Presentation','https://drive.google.com/file/d/1HlOmTDGgvdFjq0jB2SSO1xof6wfVr956/view?usp=sharing']]}
+];
+const I={
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ db:'<ellipse cx="12" cy="5" rx="8" ry="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke="currentColor" stroke-width="2" fill="none"/>',
+ clip:'<rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 4V2h6v2M9 11h6M9 15h4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+ q:'<circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ broom:'<path d="M4 20h16M7 20l2-8h6l2 8M12 12V3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z" stroke="currentColor" stroke-width="2" fill="none"/>',
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/>'
 };
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const S=[
+ ['chart','Dashboard development','Interactive Power BI and Looker Studio dashboards with clear KPIs, filters and drill-downs.'],
+ ['db','SQL & data cleaning','Querying, joining and cleaning messy tables in MySQL and SQL Server into analysis-ready data.'],
+ ['clip','M&E and survey analysis','Survey and instrument design, Kirkpatrick-style evaluation, and reports with recommendations.'],
+ ['bolt','Workflow automation','Google Apps Script and Sheets tools that replace manual tracking with live, reliable data.']
+];
+document.getElementById('svc').innerHTML=S.map(([i,t,d])=>`<article class="svc"><div class="ico">${svg(i)}</div><h3>${t}</h3><p>${d}</p></article>`).join('');
 
-/* ---------- Mobile nav ---------- */
-const toggle = document.getElementById('navToggle');
-const links  = document.getElementById('navLinks');
-toggle.addEventListener('click', () => {
-  const open = links.classList.toggle('open');
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+const ST=[
+ ['q','Understand','Clarify the question and the decision it supports.'],
+ ['db','Collect','Design instruments or gather data from every source.'],
+ ['broom','Clean','Fix gaps, duplicates and formats so numbers can be trusted.'],
+ ['eye','Visualize','Build dashboards that show the story at a glance.'],
+ ['bulb','Recommend','Turn findings into clear, actionable next steps.']
+];
+document.getElementById('steps').innerHTML=ST.map(([i,t,d])=>`<div class="step"><div class="ico">${svg(i)}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+
+const rail=document.getElementById('rail');
+rail.innerHTML=P.map(p=>`<a href="#projects"><img src="${esc(p.img)}" alt="" loading="lazy"><span>${esc(p.t)}</span></a>`).join('');
+const step=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+16),behavior:'smooth'});
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+const T=[['all','All'],['work','Real-world work'],['bi','Dashboards'],['sql','SQL']];
+const tabs=document.getElementById('tabs'),grid=document.getElementById('pgrid');
+const draw=g=>{
+ tabs.innerHTML=T.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===g}">${n}</button>`).join('');
+ grid.innerHTML=P.filter(p=>g==='all'||p.g===g).map(p=>`<article class="proj"><img src="${esc(p.img)}" alt="Screenshot of ${esc(p.t)}" loading="lazy"><div class="b"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="ln">${p.l.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join('')}</div></div></article>`).join('');
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)draw(b.dataset.k)});
+draw('all');
+
+const TK=[['Excel',95,'Advanced formulas, models'],['Power BI',90,'DAX, data modeling'],['SQL',85,'MySQL, SQL Server'],['Looker Studio',85,'Survey dashboards'],['SPSS',82,'Statistical analysis']];
+document.getElementById('tools').innerHTML=TK.map(([n,p,d])=>`<div class="tool"><div class="ringp" style="--p:${p}" role="img" aria-label="${n} ${p}%"><b>${p}%</b></div><h3>${n}</h3><p>${d}</p></div>`).join('');
+
+const E=[
+ ['Jun 2026 – Present','Academic Operations Junior Associate (Data & Systems)','Seven Retail — Sparks Preschool','Built 4 web-based data systems from scratch, including a student assessment platform used across 15 branches, and automated daily engagement tracking with Google Apps Script.'],
+ ['Feb 2024 – Dec 2025','Data Analyst','Ministry of Primary and Secondary Education','Analyzed monitoring and evaluation data for the Teacher Professional Education (PPG) program across 177 institutions, and turned it into reports and recommendations for senior management.'],
+ ['May 2024 – Nov 2024','Project Management Officer','Regional Education Consortium (KPD)','Translated stakeholder needs into system requirements and wireframes, and led quality control.'],
+ ['Aug 2022 – Dec 2022','Project Assistant Intern','PT Hashmicro Solusi Indonesia','Coordinated 3 teams across 9 projects and reduced project costs by 30% through better scheduling.']
+];
+document.getElementById('tl').innerHTML=E.map(([d,t,o,x])=>`<li><span class="d">${d}</span><h3>${t}</h3><div class="o">${o}</div><p>${x}</p></li>`).join('');
+
+const C=[
+ ['Data Analysis: Full Stack Intensive Bootcamp (MySkill)','https://drive.google.com/file/d/1w-WSSxmMFIr1kED8RQWHRNTqPDN4suq6/view?usp=sharing'],
+ ['Microsoft Power BI (Udemy)','https://ude.my/UC-04de9a03-1302-4cdd-9229-fdf12ae29ff4/'],
+ ['Advance SQL Querying (Udemy)','https://ude.my/UC-45c3e16e-84b0-43d0-a8c2-8bf4d61d92b7'],
+ ['Membangun Start-Up Business Edupreneur di Era Digital (UPI)','https://drive.google.com/file/d/1Xz9fVkSc0SCpnrE37SEvW_MEeRM3huQ1/view?usp=sharing']
+];
+document.getElementById('certs').innerHTML=C.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('');
+
+const f=document.getElementById('cform'),note=document.getElementById('fnote'),sb=f.querySelector('button[type=submit]');
+const say=(m,ok)=>{note.style.color=ok?'var(--ok)':'#ff8a8a';note.textContent=m};
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const data={name:v('fname'),email:v('femail'),subject:v('fsubj'),message:v('fmsg')};
+ const err=!data.name?'Please enter your name.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)?'Please enter a valid email.':data.message.length<20?'Please write at least 20 characters.':'';
+ if(err){say(err,false);return}
+ sb.disabled=true;sb.textContent='Sending…';
+ try{
+  const r=await fetch('https://formspree.io/f/maqvpkwl',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+  if(r.ok){f.reset();say("Thanks! Your message was sent. I'll reply soon.",true)}
+  else say('Something went wrong. Please try again, or email me directly.',false);
+ }catch{say('Connection error. Please try again, or email me directly.',false)}
+ finally{sb.disabled=false;sb.textContent='Send message'}
 });
-links.addEventListener('click', e => {
-  if (e.target.closest('a')) { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
-});
-
-/* ---------- Highlight the current section in the nav ---------- */
-const navLinks = [...links.querySelectorAll('a')];
-const spy = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-  });
-}, { rootMargin: '-45% 0px -50% 0px' });
-document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
-
-/* ---------- Project dialog ---------- */
-const modal = document.getElementById('modal');
-const modalBody = document.getElementById('modalBody');
-const extIcon = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="margin-left:8px"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>';
-
-document.querySelectorAll('.project').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const p = PROJECTS[btn.dataset.project];
-    if (!p) return;
-    modalBody.innerHTML = `
-      <img src="${esc(p.img)}" alt="Screenshot of ${esc(p.title)}" />
-      <div class="modal-content">
-        <p class="modal-kicker">${esc(p.kicker)}</p>
-        <h2 id="modalTitle">${esc(p.title)}</h2>
-        <p class="chips">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</p>
-        <p>${esc(p.desc)}</p>
-        <div class="modal-actions">
-          ${p.links.filter(l => l.url).map((l, i) => `<a class="btn ${i ? 'btn-secondary' : 'btn-primary'}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}${extIcon}</a>`).join('')}
-        </div>
-      </div>`;
-    modal.showModal();
-    modal.scrollTop = 0;
-  });
-});
-document.getElementById('modalClose').addEventListener('click', () => modal.close());
-modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
-
-/* ---------- Contact form (Formspree) ---------- */
-const form = document.getElementById('contactForm');
-const note = document.getElementById('formNote');
-const submitBtn = document.getElementById('submitBtn');
-
-form.addEventListener('submit', async e => {
-  e.preventDefault();
-  const v = id => document.getElementById(id).value.trim();
-  const data = { name: v('inputName'), email: v('inputEmail'), subject: v('inputSubject'), message: v('inputMessage') };
-
-  const err = !data.name ? 'Please enter your name.'
-    : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ? 'Please enter a valid email address.'
-    : !data.subject ? 'Please add a subject.'
-    : data.message.length < 20 ? 'Please write a message of at least 20 characters.'
-    : null;
-  if (err) { setNote(err, 'error'); return; }
-
-  submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
-  try {
-    const res = await fetch('https://formspree.io/f/maqvpkwl', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data),
-    });
-    if (res.ok) { form.reset(); setNote('Thanks! Your message was sent. I\'ll reply soon.', 'success'); }
-    else setNote('Something went wrong. Please try again, or email me directly.', 'error');
-  } catch {
-    setNote('Connection error. Please try again, or email me directly.', 'error');
-  } finally {
-    submitBtn.disabled = false; submitBtn.textContent = 'Send message';
-  }
-});
-function setNote(msg, type) { note.textContent = msg; note.className = 'form-note ' + type; }
+}
